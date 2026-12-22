@@ -21,7 +21,7 @@ canvas{width:100%;height:auto;border:1px solid #333}
 <label>Numéro de candidat (donné par Ifè TV)<input id="num" type="number" min="1" max="10"></label>
 <label>Ville ou village<input id="ville" maxlength="28"></label>
 <label>Ta photo<input id="photo" type="file" accept="image/*"></label>
-<label>Zoom<input id="zoom" type="range" min="0.6" max="3" step="0.01" value="1"></label>
+<label>Zoom<input id="zoom" type="range" min="1" max="3" step="0.01" value="1"></label>
 <label>Position gauche / droite<input id="px" type="range" min="0" max="1" step="0.01" value="0.5"></label>
 <label>Position haut / bas<input id="py" type="range" min="0" max="1" step="0.01" value="0.5"></label>
 <button id="dl">Télécharger mon affiche</button>
@@ -44,33 +44,32 @@ function w(s,px,y,size,col,font='Anton',align='left',max=940){
  x.fillStyle=col;x.textAlign=align;x.font=size+'px '+font+', sans-serif';x.fillText(s,px,y,max)}
 function draw(){
  const L='#a8f0c6';
- let g=x.createRadialGradient(700,900,100,540,960,1300);
+ let g=x.createRadialGradient(540,970,100,540,960,1300);
  g.addColorStop(0,'#1f7a4d');g.addColorStop(1,'#020a06');
  x.fillStyle=g;x.fillRect(0,0,1080,1920);
- if(img){
-  const s=Math.max(1080/img.width,1920/img.height)*$('zoom').value,sw=1080/s,sh=1920/s;
-  x.drawImage(img,(img.width-sw)*$('px').value,(img.height-sh)*$('py').value,sw,sh,0,0,1080,1920);
- }else w('TA PHOTO ICI',700,900,70,'#cfe',undefined,'center');
- const fade=(y0,y1,c0,c1,top,hh)=>{const f=x.createLinearGradient(0,y0,0,y1);f.addColorStop(0,c0);f.addColorStop(1,c1);x.fillStyle=f;x.fillRect(0,top,1080,hh)};
- fade(0,750,'rgba(0,12,7,.96)','rgba(0,12,7,0)',0,750);
- fade(950,1750,'rgba(4,48,29,0)','rgba(2,30,18,.96)',950,970);
- g=x.createLinearGradient(0,0,700,0);g.addColorStop(0,'rgba(0,20,12,.6)');g.addColorStop(1,'rgba(0,20,12,0)');
- x.fillStyle=g;x.fillRect(0,900,700,1020);
  x.globalCompositeOperation='screen';x.drawImage(logo,370,30,340,240);x.globalCompositeOperation='source-over';
- w('VIBE',540,590,320,L,'Anton','center');
+ w('VIBE',540,570,320,L,'Anton','center');
+ const CX=540,CY=990,R=370;
+ x.save();x.beginPath();x.arc(CX,CY,R,0,Math.PI*2);x.clip();
+ x.fillStyle='#0b3d26';x.fillRect(CX-R,CY-R,2*R,2*R);
+ if(img){
+  const s=2*R/Math.min(img.width,img.height)*Math.max(1,$('zoom').value),sw=2*R/s;
+  x.drawImage(img,(img.width-sw)*$('px').value,(img.height-sw)*$('py').value,sw,sw,CX-R,CY-R,2*R,2*R);
+ }else w('TA PHOTO ICI',CX,CY+25,70,'#cfe','Anton','center');
+ x.restore();
+ x.beginPath();x.arc(CX,CY,R+8,0,Math.PI*2);x.strokeStyle=L;x.lineWidth=16;x.stroke();
  x.strokeStyle='#0b3d26';x.lineWidth=12;x.lineJoin='round';x.font='135px Sacramento, cursive';x.textAlign='center';
- x.strokeText('danse traditionnelle',540,520,940);
- w('danse traditionnelle',540,520,135,'#fff','Sacramento','center');
+ x.strokeText('danse traditionnelle',540,590,940);
+ w('danse traditionnelle',540,590,135,'#fff','Sacramento','center');
  x.strokeStyle=L;x.lineWidth=10;x.lineCap='round';
  const zig=a=>{x.beginPath();a.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.stroke()};
- zig([[0,900],[100,930],[55,790],[190,880],[160,720],[270,770]]);
- zig([[830,1330],[970,1270],[900,1450],[1040,1380],[1000,1530],[1080,1500]]);
+ zig([[0,900],[80,930],[40,790],[150,880],[125,720],[200,750]]);
+ zig([[880,1310],[990,1250],[930,1420],[1045,1360],[1010,1500],[1080,1480]]);
  const n=$('num').value;
- w('CANDIDAT(E)',70,1180,96,'#fff');
- w(n?'N° '+n:'N°',70,1330,140,'#fff');
- w(($('nom').value||'TON NOM').toUpperCase(),70,1455,100,L);
- w($('ville').value.toUpperCase(),70,1515,42,'#fff','Oswald');
- ['QUART DE FINALE : 23 DÉC.','DEMI-FINALE : 28 DÉC.','FINALE : 31 DÉC. 2026'].forEach((s,i)=>w(s,70,1610+i*55,38,'#fff','Oswald'));
+ w('CANDIDAT(E) N° '+n,540,1475,82,'#fff','Anton','center');
+ w(($('nom').value||'TON NOM').toUpperCase(),540,1600,110,L,'Anton','center');
+ w($('ville').value.toUpperCase(),540,1662,40,'#fff','Oswald','center');
+ w('Quart : 23 déc.     Demi : 28 déc.     Finale : 31 déc. 2026',540,1735,36,'#fff','Oswald','center');
  x.fillStyle='#fff';x.fillRect(70,1775,940,4);
  w('SOUTIENS-MOI : +228 90581576 / +229 0191591808',540,1850,36,'#fff','Oswald','center');
 }
