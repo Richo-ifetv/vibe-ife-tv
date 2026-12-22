@@ -18,6 +18,7 @@ canvas{width:100%;height:auto;border:1px solid #333}
 <section>
 <h1>Crée ton affiche de candidat</h1>
 <label>Nom ou nom de scène<input id="nom" maxlength="28"></label>
+<label>Identifiant TikTok<input id="tiktok" maxlength="25" placeholder="@ton_pseudo" autocapitalize="off"></label>
 <label>Numéro de candidat (donné par Ifè TV)<input id="num" type="number" min="1" max="10"></label>
 <label>Ville ou village<input id="ville" maxlength="28"></label>
 <label>Ta photo<input id="photo" type="file" accept="image/*"></label>
@@ -68,8 +69,10 @@ function draw(){
  const n=$('num').value;
  w('CANDIDAT(E) N° '+n,540,1475,82,'#fff','Anton','center');
  w(($('nom').value||'TON NOM').toUpperCase(),540,1600,110,L,'Anton','center');
- w($('ville').value.toUpperCase(),540,1662,40,'#fff','Oswald','center');
- w('Quart : 23 déc.     Demi : 28 déc.     Finale : 31 déc. 2026',540,1735,36,'#fff','Oswald','center');
+ const k=$('tiktok').value.trim().replace(/^@+/,'');
+ w('TikTok : @'+(k||'ton_pseudo'),540,1662,48,'#fff','Oswald','center');
+ w($('ville').value.toUpperCase(),540,1714,34,L,'Oswald','center');
+ w('Quart : 23 déc.     Demi : 28 déc.     Finale : 31 déc. 2026',540,1757,30,'#fff','Oswald','center');
  x.fillStyle='#fff';x.fillRect(70,1775,940,4);
  w('SOUTIENS-MOI : +228 90581576 / +229 0191591808',540,1850,36,'#fff','Oswald','center');
 }
