@@ -54,6 +54,16 @@ function photo(){
  mask(0,H,[[0,0],[0.18,1],[0.78,1],[1,0]]);
  x.drawImage(o,380,680);
 }
+function tamtam(px,py,r){
+ x.save();x.translate(px,py);x.rotate(r);
+ x.fillStyle='#8a4b22';x.beginPath();x.moveTo(-70,-80);x.bezierCurveTo(-72,-10,-45,10,-22,25);x.lineTo(-42,100);x.lineTo(42,100);x.lineTo(22,25);x.bezierCurveTo(45,10,72,-10,70,-80);x.closePath();x.fill();
+ x.strokeStyle='#f3e3c3';x.lineWidth=4;x.beginPath();
+ for(let i=0;i<=8;i++){const a=-68+i*17;x[i?'lineTo':'moveTo'](a,i%2?-12:-74)}
+ x.stroke();
+ x.fillStyle='#e8d3a8';x.strokeStyle='#4a2610';x.lineWidth=8;x.beginPath();x.ellipse(0,-80,72,22,0,0,Math.PI*2);x.fill();x.stroke();
+ x.fillStyle='#3ddc84';x.fillRect(-26,20,52,10);
+ x.restore();
+}
 function draw(){
  const L='#3ddc84';
  let g=x.createRadialGradient(760,1150,50,540,1000,1300);
@@ -64,17 +74,20 @@ function draw(){
  x.strokeText('VIBE',540,640,940);
  w('VIBE',540,640,370,'#fff','Anton','center');
  w('danse traditionnelle',540,720,100,'#fff','Sacramento','center');
- w('♪ ♫',110,200,100,'#bbb','Arial','center');
- w('♫ ♪',960,200,100,'#bbb','Arial','center');
+ tamtam(170,190,-0.18);tamtam(910,190,0.18);
  w('Grande',60,900,120,L,'Sacramento','left',440);
  w('FINALE',60,1060,170,'#fff','Anton','left',440);
- w(($('nom').value||'TON NOM').toUpperCase(),60,1250,90,'#fff','Anton','left',440);
+ x.save();x.translate(60,1160);x.rotate(-0.06);
+ x.font='130px Sacramento, cursive';x.textAlign='left';x.lineJoin='round';x.strokeStyle='#17643a';x.lineWidth=16;x.strokeText('Aujourd’hui !',0,0,460);
+ w('Aujourd’hui !',0,0,130,'#fff','Sacramento','left',460);
+ x.strokeStyle=L;x.lineWidth=8;x.lineCap='round';x.beginPath();x.moveTo(20,38);x.quadraticCurveTo(230,12,450,26);x.stroke();
+ x.restore();
+ w(($('nom').value||'TON NOM').toUpperCase(),60,1325,90,'#fff','Anton','left',440);
  const k=$('tiktok').value.trim().replace(/^@+/,'');
- w('TikTok : @'+(k||'ton_pseudo'),60,1320,38,L,'Oswald','left',440);
+ w('TikTok : @'+(k||'ton_pseudo'),60,1395,38,L,'Oswald','left',440);
  const tab=(px,txt)=>{x.fillStyle='#17643a';x.strokeStyle=L;x.lineWidth=5;x.beginPath();x.roundRect(px,1630,440,140,30);x.fill();x.stroke();w(txt,px+220,1728,70,'#fff','Anton','center',390)};
  const n=$('num').value;
- tab(60,'FINALISTE'+(n?' N° '+n:''));
- tab(580,'31 DÉC. 2026');
+ tab(320,'FINALISTE'+(n?' N° '+n:''));
  w('SOUTIENS-MOI : +228 90581576 / +229 0191591808',540,1860,36,'#fff','Oswald','center');
 }
 document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',()=>{draw()}));
