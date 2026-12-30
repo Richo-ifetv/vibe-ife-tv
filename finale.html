@@ -66,8 +66,7 @@ function tamtam(px,py,r){
 }
 function draw(){
  const L='#3ddc84';
- let g=x.createRadialGradient(760,1150,50,540,1000,1300);
- g.addColorStop(0,'#14452c');g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ x.fillStyle='#000';x.fillRect(0,0,1080,1920);
  if(img)photo();else w('PHOTO ICI',750,1180,70,'#8b9','Anton','center');
  x.globalCompositeOperation='screen';x.drawImage(logo,370,20,340,240);x.globalCompositeOperation='source-over';
  x.font='370px Anton, sans-serif';x.textAlign='center';x.lineJoin='round';x.strokeStyle=L;x.lineWidth=16;
